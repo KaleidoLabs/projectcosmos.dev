@@ -1,0 +1,110 @@
+@font-face{font-family:Unbounded;src:url(fonts/unbounded-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0a1033);--ink:light-dark(#0d1440,#eef1ff);--soft:light-dark(#46508a,#b4bde8);
+--sky:light-dark(#85a8fa,#3a55a8);--pink:light-dark(#ff9dab,#6b2238);--line:light-dark(#0d1440,#5564b8);
+--link:light-dark(#1d3fd8,#a9b8ff);--sun:#ffd43b;--label:#fff3bf;--on-sky:light-dark(#0d1440,#fff);--brand:light-dark(#17297f,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Figtree,system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:700}
+h2{font-size:clamp(25px,3vw,36px);font-weight:700}
+h3{font-size:20px;font-weight:600}
+p{margin:0;max-width:62ch}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+/* File names and code are always pastel yellow rounded labels, on every page. */
+code{background:var(--label);color:#0d1440;padding:2px 7px;border-radius:7px;overflow-wrap:anywhere;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+pre code{background:none;padding:0}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.sky{background:var(--sky);color:var(--on-sky)}.sky a{color:var(--on-sky)}.sky a:focus-visible{outline-color:var(--on-sky)}
+.pink{background:var(--pink)}
+header{padding:8px max(5vw,16px,calc((100vw - 1240px)/2));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:24px}
+header>a{font:700 17px/44px Unbounded,Figtree,sans-serif;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;column-gap:22px}
+nav a{line-height:44px;text-decoration:none;font-weight:600}
+nav a:hover,header>a:hover{text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:24px;padding-left:max(5vw,16px,calc((100vw - 1240px)/2));overflow:hidden}
+.hero div{padding-block:32px}
+.hero p{font-size:20px;line-height:1.5;margin-top:20px;max-width:34ch}
+.hero .go{display:inline-block;margin-top:28px;background:var(--sun);color:#0d1440;font-weight:700;padding:11px 22px;border-radius:99px;text-decoration:none}
+.hero svg{display:block;width:100%;height:auto}
+.hero text{font:600 25px Unbounded,Figtree,sans-serif;fill:var(--on-sky)}
+
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.two p+p,.stack-p p+p{margin-top:16px}
+.lead{font-size:21px;line-height:1.5}
+.intro{margin-top:14px;color:var(--soft)}
+.list{list-style:none;margin:36px 0 0;padding:0;border-top:2px solid var(--line)}
+.list li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:8px 32px;padding:26px 0;border-bottom:2px solid var(--line);align-items:baseline}
+.list h3{font-size:26px}
+.state{font-weight:700;justify-self:end}
+.state.draft{background:var(--sun);color:#0d1440;padding:3px 14px;border-radius:99px}
+.list p a{font-weight:700}
+.standards li{grid-template-columns:minmax(0,3fr) minmax(0,5fr) 9.5em 14em;align-items:center}
+.standards .state{justify-self:start}
+.read{display:block;background:var(--sky);color:var(--on-sky);font-weight:700;font-size:18px;line-height:1.3;text-align:center;padding:15px 12px;border-radius:99px;text-decoration:none}
+
+.folder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:14px;overflow:hidden;background:#fff;color:#0d1440}
+.folder ul{list-style:none;margin:0;padding:22px 24px;font:15px/2 ui-monospace,Menlo,Consolas,monospace}
+.folder li{padding-left:18px}
+.folder li:first-child{padding-left:0;font-weight:700}
+.folder mark{background:var(--label);color:inherit;padding:2px 7px;margin-left:-7px;border-radius:7px}
+.folder pre{margin:0;padding:22px 24px;background:var(--label);line-height:2;overflow-x:auto}
+
+footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding:32px max(5vw,16px,calc((100vw - 1240px)/2));background:var(--sky);color:var(--on-sky)}
+footer a{color:var(--on-sky)}
+footer a:focus-visible{outline-color:var(--on-sky)}
+/* The home page ends on a blue section, so its footer is beige. */
+body:has(.hero) footer{background:light-dark(#fbf5ea,#141c4d);color:var(--ink)}
+
+.spec{display:grid;grid-template-columns:260px minmax(0,760px);gap:clamp(24px,6vw,88px);align-items:start}
+.toc{position:sticky;top:24px;display:grid;gap:4px;padding:12px;border-radius:18px;background:light-dark(#fbf5ea,#141c4d);max-height:calc(100vh - 48px);overflow-y:auto}
+.toc p{padding:6px 14px 4px;font-size:14px;font-weight:600;color:var(--soft)}
+.toc a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}
+.toc a[aria-current]{background:var(--sky);color:var(--on-sky)}
+.get{display:inline-block;background:var(--sky);color:var(--on-sky);font-weight:700;line-height:1.5;padding:9px 20px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.get.big{margin-top:28px;font-size:22px;line-height:1.3;padding:18px 36px}
+/* Every button and side menu row turns rose red under the pointer, in light and dark mode. */
+.hero .go:hover,.read:hover,.get:hover,.toc a:hover,.toc a[aria-current]:hover{background:#ff9dab;color:#0d1440;text-decoration:none}
+/* On a rose red section, the button keeps its edge with a navy ring. */
+.pink .get:hover{box-shadow:0 0 0 3px #0d1440}
+.toc a:focus-visible{outline-offset:-3px}
+.spec article h2{margin-top:56px;font-size:28px}
+.spec article h2:first-child{margin-top:0}
+.spec article h3{margin-top:32px}
+.spec article p,.spec article ul{margin:14px 0 0;max-width:68ch}
+.spec article ul{padding-left:22px}.spec li+li{margin-top:8px}
+.spec pre{margin:18px 0 0;padding:20px 24px;background:var(--label);color:#0d1440;border-radius:12px;overflow-x:auto;line-height:1.7}
+h3 code{font-size:20px;padding:4px 12px}
+.spec article .files{margin-top:12px;font-weight:600;line-height:2}
+.files code{font-size:17px;padding:5px 12px;white-space:nowrap}
+.spec :is(td,th) code{white-space:nowrap;overflow-wrap:normal}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}
+th{border-bottom-width:2px}
+td:first-child,th:first-child{width:9.5em}
+/* Inside pages: Project Cosmos leads, then the page's own name in dark red, straight on the blue. */
+body:not(:has(.hero)) header>a{font-size:clamp(27px,3vw,36px);color:var(--brand)}
+.title h1{font-size:clamp(25px,2.6vw,31px);letter-spacing:.02em;color:light-dark(#6b2238,#ff9dab)}
+.title h1 code{background:none;color:inherit;padding:0;font-size:inherit}
+.title p{margin-top:16px;font-size:20px;max-width:46ch}
+
+@media(max-width:1040px){
+.standards li{grid-template-columns:minmax(0,1fr) auto}
+.standards li p{grid-column:1/-1;grid-row:2}
+.standards .read{grid-column:1/-1;justify-self:start;min-width:14em;margin-top:8px}
+}
+@media(max-width:860px){
+.hero,.two,.spec{grid-template-columns:minmax(0,1fr)}
+.hero{gap:0}.hero div{padding:20px 16px 20px 0}
+.hero text{font-size:33px}
+.toc{position:static;grid-template-columns:1fr 1fr;max-height:none}.toc p{grid-column:1/-1}
+.list li{grid-template-columns:minmax(0,1fr) auto}
+.list li p{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:480px){.standards .read{justify-self:stretch}.folder{grid-template-columns:minmax(0,1fr)}td:first-child,th:first-child{width:7em}}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FileAs</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="FileAs, a draft from Project Cosmos: conventions for naming files and folders.">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<div class="sky">
+<header>
+  <a href="../../index.html">Project Cosmos</a>
+  <nav aria-label="Main"><a href="../../index.html#about">About</a><a href="../../index.html#projects">Projects</a><a href="../../index.html#standards">Standards</a></nav>
+</header>
+<div class="band title" style="padding-top:36px"><div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:28px;margin-bottom:18px"><a id="back" href="../index.html" style="line-height:44px;font-weight:700"><span aria-hidden="true">← </span>Back</a><nav aria-label="Breadcrumb" style="column-gap:10px;line-height:44px"><a href="../../index.html">Home</a><span aria-hidden="true">›</span><a href="../index.html">Standards</a><span aria-hidden="true">›</span><span aria-current="page">FileAs</span></nav></div><h1>FileAs</h1><p>Draft open standard for Project Cosmos. Version 0.1.</p><p><a href="FileAs.spec.md" download>Download as Markdown</a></p></div>
+</div>
+<main class="band spec">
+<nav class="toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><a href="#purpose">Purpose</a><a href="#levels">Levels</a><a href="#who-a-file-is-for">Who a file is for</a><a href="#how-a-name-reads">How a name reads</a><a href="#choosing-names">Choosing names</a><a href="#folders">Folders</a><a href="#files-with-fixed-names">Files with fixed names</a><a href="#settings-and-passwords">Settings and passwords</a></nav>
+<article>
+<h2 id="purpose">Purpose</h2>
+<p>FileAs is a set of conventions for naming files and folders. Many of them put metadata in the name itself, so that people, applications and agents can tell what a file or folder is before opening it.</p>
+<p>FileAs covers names. MarkAs covers the syntax inside a Markdown file. The <a href="../spaces/index.html">Spaces standard</a> covers how a space is laid out.</p>
+<h2 id="levels">Levels</h2>
+<p>Using FileAs is voluntary. For anyone who uses it, each convention has one of three levels.</p>
+<div style="overflow-x:auto" role="region" tabindex="0" aria-label="Table"><table>
+<thead>
+<tr>
+<th scope="col">Level</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Required</td>
+<td>A name must follow it to count as FileAs.</td>
+</tr>
+<tr>
+<td>Recommended</td>
+<td>Follow it unless there is a good reason not to.</td>
+</tr>
+<tr>
+<td>Optional</td>
+<td>Allowed, but nobody has to use it.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>For developers:</strong> the levels have the meanings of REQUIRED, RECOMMENDED and OPTIONAL in <a href="https://www.rfc-editor.org/rfc/rfc2119.html">RFC 2119</a>.</p>
+<h2 id="who-a-file-is-for">Who a file is for</h2>
+<p>The style of a name shows who the file is for.</p>
+<div style="overflow-x:auto" role="region" tabindex="0" aria-label="Table"><table>
+<thead>
+<tr>
+<th scope="col">Style</th>
+<th scope="col">Meaning</th>
+<th scope="col">Example</th>
+<th scope="col">Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capitals</td>
+<td>One of a space's own files, which people edit or should read.</td>
+<td><code>TELOS.md</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Lower case</td>
+<td>A file that people can skip.</td>
+<td><code>changelog.md</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Camel case, starting with a capital</td>
+<td>Ordinary content.</td>
+<td><code>BookReviews.md</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Leading underscore</td>
+<td>Important metadata about the folder, or its configuration.</td>
+<td><code>_SPACE.md</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Leading dot</td>
+<td>A file that only tools read.</td>
+<td><code>.DS_Store</code></td>
+<td>Required</td>
+</tr>
+</tbody>
+</table></div>
+<p>The underscore sorts the file to the top of a file listing, so that it is more visible. This matters because the file is important for people to discover. Some listings, such as Git's, sort names that start with a capital above the underscore.</p>
+<h2 id="how-a-name-reads">How a name reads</h2>
+<p>A name has three kinds of parts, from left to right. This order is Required.</p>
+<div style="overflow-x:auto" role="region" tabindex="0" aria-label="Table"><table>
+<thead>
+<tr>
+<th scope="col">Part</th>
+<th scope="col">What it says</th>
+<th scope="col">In <code>2026-10-24-VoiceShortcut.devops.idea.md</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Description</td>
+<td>What is in the file.</td>
+<td><code>2026-10-24-VoiceShortcut</code></td>
+</tr>
+<tr>
+<td>Types</td>
+<td>What kind of information it is, from specific to general.</td>
+<td><code>.devops</code>, then <code>.idea</code></td>
+</tr>
+<tr>
+<td>Format</td>
+<td>The basic file format.</td>
+<td><code>.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The description has no dots, because dots only separate the types and the format.</p>
+<h3>Types</h3>
+<p>Types are opt-in, so using one is Optional. Anyone can define a type. Project Cosmos keeps a <a href="../../registry/index.html">registry of types and their extensions</a>, so that others can adopt them.</p>
+<h3>Inside the description</h3>
+<ul>
+<li><strong>Hyphens (Required):</strong> structure the description by separating its components, as in the key <code>bookTask-001</code>.</li>
+<li><strong>Underscores (Required):</strong> join words in place of spaces, when a name is all capitals or all lower case, such as <code>STYLE_GUIDE.md</code>.</li>
+<li><strong>Dates (Required):</strong> when a name has a date, the date comes first, as year, month and day, such as <code>2026-10-24-TeamMeeting.md</code>. Files then sort by date.</li>
+<li><strong>Spaces (Optional):</strong> documentation can have spaces in its description, such as <code>Website Infrastructure.sop.md</code>, because it is written for people to read. Other files have no spaces.</li>
+</ul>
+<p>A description can have both hyphens and underscores.</p>
+<p><strong>In plain words:</strong> hyphens split a name into parts, and underscores join the words inside each part. It works like a postal address, where commas separate the street from the city, and spaces separate the words in each.</p>
+<p><strong>For developers:</strong> hyphens have lower precedence than underscores. Split the description on hyphens first, then split each part on underscores. In a tree, the parts between hyphens are parent nodes, and the words between underscores are their children.</p>
+<pre><code class="language-text">summer_holiday-packing_list
+├── summer_holiday
+│   ├── summer
+│   └── holiday
+└── packing_list
+    ├── packing
+    └── list
+</code></pre>
+<h3>Reading a name in code</h3>
+<ol>
+<li>Remove a leading underscore or dot, and note which it was.</li>
+<li>Split on dots. The first piece is the description, the last is the format, and any pieces between them are types.</li>
+<li>Split the description on hyphens.</li>
+<li>Split each of those parts on underscores.</li>
+</ol>
+<pre><code class="language-text">name        = [ &quot;_&quot; | &quot;.&quot; ] description { &quot;.&quot; type } [ &quot;.&quot; format ]
+description = part { &quot;-&quot; part }
+part        = word { &quot;_&quot; word }
+</code></pre>
+<p>A folder's name has a description only.</p>
+<h2 id="choosing-names">Choosing names</h2>
+<p>These are Recommended.</p>
+<ul>
+<li><strong>Related files share a description:</strong> they differ only in their types, such as <code>VoiceShortcut.idea.md</code> and <code>VoiceShortcut.intent.md</code>.</li>
+<li><strong>Different purposes get distinct names:</strong> files with different purposes should not have names that are easily confused.</li>
+<li><strong>Names are stable:</strong> a file keeps its name when it moves to another folder.</li>
+</ul>
+<h2 id="folders">Folders</h2>
+<div style="overflow-x:auto" role="region" tabindex="0" aria-label="Table"><table>
+<thead>
+<tr>
+<th scope="col">Convention</th>
+<th scope="col">Example</th>
+<th scope="col">Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An ordinary folder is in camel case, starting with a capital.</td>
+<td><code>MeetingNotes/</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>A folder that people can skip is in lower case.</td>
+<td><code>scripts/</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Hyphens structure a folder's name.</td>
+<td><code>Recipes-Desserts/</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>A folder that people need to notice starts with an underscore.</td>
+<td><code>_TEMPLATES/</code></td>
+<td>Recommended</td>
+</tr>
+<tr>
+<td>A top-level space can have spaces in its name.</td>
+<td><code>Home Renovation/</code></td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>In a folder of similar files, the one file or folder that is different can be in all capitals, so that it stands out.</td>
+<td><code>REJECTED/</code></td>
+<td>Optional</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="files-with-fixed-names">Files with fixed names</h2>
+<div style="overflow-x:auto" role="region" tabindex="0" aria-label="Table"><table>
+<thead>
+<tr>
+<th scope="col">File</th>
+<th scope="col">What it is for</th>
+<th scope="col">Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>README.md</code></td>
+<td>What a folder is for.</td>
+<td>Recommended</td>
+</tr>
+<tr>
+<td><code>changelog.md</code></td>
+<td>What changed, and when. Always in lower case.</td>
+<td>Recommended</td>
+</tr>
+<tr>
+<td><code>DECISIONS.md</code></td>
+<td>The decisions that are still in force.</td>
+<td>Optional</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Names that other tools need (Required):</strong> these stay as the tool expects them, such as <code>CLAUDE.md</code> or <code>package.json</code>, even where they differ from FileAs.</p>
+<p>The files that belong to a space, such as <code>_SPACE.md</code> and <code>TELOS.md</code>, are in the <a href="../spaces/index.html">Spaces standard</a>.</p>
+<h2 id="settings-and-passwords">Settings and passwords</h2>
+<ul>
+<li><strong>Settings (Recommended):</strong> go in the front matter of a Markdown file, not in JSON, unless a tool needs its own format.</li>
+<li><strong>Passwords (Required):</strong> a file says where a password is kept, and never holds it.</li>
+</ul>
+</article>
+</main>
+<footer><span>Project Cosmos</span><a href="../../index.html">Home</a><a href="../index.html">All standards</a></footer>
+<script src="../../back.js"></script>
+<script src="../../toc.js"></script>
+</body>
+</html>

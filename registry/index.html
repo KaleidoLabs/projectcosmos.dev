@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Semantic types</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The Project Cosmos registry of semantic types: file name extensions that say what kind of information a file holds.">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="registry.css">
+</head>
+<body>
+<div class="sky">
+<header>
+  <a href="../index.html">Project Cosmos</a>
+  <nav aria-label="Main"><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#standards">Standards</a></nav>
+</header>
+<div class="band title"><div class="where"><a id="back" href="../index.html"><span aria-hidden="true">← </span>Back</a><nav aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Semantic types</span></nav></div><h1>Semantic types</h1><p>A semantic type is a part of a file name that says what kind of information the file holds.</p></div>
+</div>
+<main class="band">
+<div class="about">
+<p>The type goes before the file format. In <code>Closing the Shop.sop.md</code>, <code>.sop</code> says that the file is a procedure, and <code>.md</code> says that it is written in Markdown.</p>
+<p>Every type here is optional. Anyone can define one, and anyone can adopt one.</p>
+</div>
+<div id="finder" class="finder" role="search" hidden>
+<label for="search">Search the types</label>
+<input id="search" type="search" autocomplete="off" autocapitalize="none" spellcheck="false">
+<p id="count" role="status"></p>
+</div>
+<div class="types" role="region" aria-label="List of semantic types" tabindex="0">
+<table id="types">
+<thead><tr><th scope="col">Type</th><th scope="col">Name</th><th scope="col">What it is for</th><th scope="col">Proposed by</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="types/doc/index.html">.doc</a></th><td>Documentation</td><td>Explains what something is, how it works or how to use it.</td><td><a href="entities/kaleido-labs/index.html">Kaleido Labs</a></td></tr>
+<tr><th scope="row"><a href="types/sop/index.html">.sop</a></th><td>Standard operating procedure</td><td>Gives the steps for a task that should be done the same way each time.</td><td><a href="entities/kaleido-labs/index.html">Kaleido Labs</a></td></tr>
+<tr><th scope="row"><a href="types/spec/index.html">.spec</a></th><td>Specification</td><td>Says exactly what something must do or be, so that it can be built and checked.</td><td><a href="entities/kaleido-labs/index.html">Kaleido Labs</a></td></tr>
+</tbody>
+</table>
+</div>
+<p id="none" hidden>No types match that search. Try fewer words, or clear the field to see them all.</p>
+<div class="download"><a class="get" href="registry.sqlite" download>Download the database</a>
+<p>The whole registry as an SQLite file. Contact emails are left out.</p></div>
+<script>
+(() => {
+  const plain = text => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const field = document.getElementById("search");
+  const count = document.getElementById("count");
+  const none = document.getElementById("none");
+  const table = document.getElementById("types");
+  const rows = [...table.tBodies[0].rows].map(row => ({ row, text: plain(row.textContent) }));
+  const update = () => {
+    const words = plain(field.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const { row, text } of rows) {
+      row.hidden = !words.every(word => text.includes(word));
+      if (!row.hidden) shown += 1;
+    }
+    count.textContent = words.length
+      ? `${shown} of ${rows.length} types`
+      : `${rows.length} ${rows.length === 1 ? "type" : "types"}`;
+    table.hidden = shown === 0;
+    none.hidden = shown !== 0;
+  };
+  document.getElementById("finder").hidden = false;
+  field.addEventListener("input", update);
+  update();
+})();
+</script>
+</main>
+<footer><span>Project Cosmos</span><a href="../index.html">Home</a></footer>
+<script src="../back.js"></script>
+</body>
+</html>

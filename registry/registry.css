@@ -1,0 +1,25 @@
+.title{padding-top:36px}
+.where{display:flex;flex-wrap:wrap;align-items:center;column-gap:28px;margin-bottom:18px;line-height:44px}
+.where nav{column-gap:10px}
+#back{font-weight:700}
+.title .name{font-weight:700}
+.title .name+p{margin-top:4px}
+.about p+p{margin-top:12px}
+.finder{margin-top:40px;display:grid;gap:8px;max-width:520px}
+.finder[hidden]{display:none}
+.finder label{font-weight:700}
+.finder input{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 16px;width:100%}
+.finder input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.finder p{color:var(--soft)}
+.types{overflow-x:auto;margin-top:20px}
+.types table{margin-top:0;min-width:640px}
+.types th:first-child{width:7em}.types th:nth-child(2){width:14em}.types td:nth-child(2){font-weight:600}.types th:nth-child(4){width:10em}
+.types td,.types tbody th{padding-block:20px;border-bottom-width:1px}
+#none{margin-top:24px}
+.download{margin-top:48px}.download p{margin-top:12px;color:var(--soft)}
+.entry h2{margin-top:56px;font-size:28px}.entry h2:first-child{margin-top:0}
+.entry p{margin-top:14px;max-width:68ch}
+.examples{list-style:none;margin:18px 0 0;padding:0;max-width:760px;border-top:1px solid var(--line)}
+.examples li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.examples code{justify-self:start}.examples a{font-weight:700}
+@media(max-width:600px){.examples li{grid-template-columns:minmax(0,1fr)}}

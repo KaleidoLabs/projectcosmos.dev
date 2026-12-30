@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spaces standard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The draft Spaces standard from Project Cosmos: how applications recognise a space, and the metadata in its _SPACE.md file.">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<div class="sky">
+<header>
+  <a href="../../index.html">Project Cosmos</a>
+  <nav aria-label="Main"><a href="../../index.html#about">About</a><a href="../../index.html#projects">Projects</a><a href="../../index.html#standards">Standards</a></nav>
+</header>
+<div class="band title" style="padding-top:36px"><div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:28px;margin-bottom:18px"><a id="back" href="../index.html" style="line-height:44px;font-weight:700"><span aria-hidden="true">← </span>Back</a><nav aria-label="Breadcrumb" style="column-gap:10px;line-height:44px"><a href="../../index.html">Home</a><span aria-hidden="true">›</span><a href="../index.html">Standards</a><span aria-hidden="true">›</span><span aria-current="page">Spaces</span></nav></div><h1>Spaces standard</h1><p>Draft open standard for Project Cosmos. Version 0.1.</p><p><a href="Spaces.spec.md" download>Download as Markdown</a></p></div>
+</div>
+<main class="band spec">
+<nav class="toc" aria-labelledby="toc-title"><p id="toc-title">On this page</p><a href="#purpose">Purpose</a><a href="#the-space-file">The space file</a><a href="#the-purpose-file">The purpose file</a><a href="#shared-fields">Shared fields</a><a href="#type-specific-fields">Type-specific fields</a><a href="#example">Example</a><a href="#software-product-spaces">Software product spaces</a><a href="#file-and-folder-names">File and folder names</a></nav>
+<article>
+<h2 id="purpose">Purpose</h2>
+<p>This standard defines spaces and the metadata used to describe them, so that different applications can recognise and work with the same spaces. A space is a collection of information with a declared purpose, typically a folder.</p>
+<p>This standard applies to local file systems and to systems built on them. Applications may also treat other collections, such as database tables, as spaces.</p>
+<h2 id="the-space-file">The space file</h2>
+<p class="files"><code>_SPACE.md</code></p>
+<p>A space may have an optional <code>_SPACE.md</code> file at its top level. This file declares the type of the space, and the type determines the space's layout.</p>
+<ul>
+<li>A folder or database table without <code>_SPACE.md</code> can still be treated as a space. Without the file, there is simply less information available.</li>
+<li><code>_SPACE.md</code> is the single identity file for every type of space.</li>
+<li>The metadata is YAML front matter at the beginning of the file. Shared fields come first: <code>type</code>, then the optional <code>status</code>. Fields specific to the space type follow.</li>
+</ul>
+<h2 id="the-purpose-file">The purpose file</h2>
+<p class="files"><code>TELOS.md</code> or <code>PURPOSE.md</code></p>
+<p>Recommended. Every type of space has a file at its top level that says why the space was created and what it is meant to achieve. It is a short statement.</p>
+<p>The file is named either <code>TELOS.md</code> or <code>PURPOSE.md</code>. The two names mean the same thing, and a space has only one of them. Telos is a Greek word for purpose or goal.</p>
+<h2 id="shared-fields">Shared fields</h2>
+<h3><code>type</code></h3>
+<p>Declares what kind of space it is. Examples:</p>
+<div style="overflow-x:auto" role="region" tabindex="0" aria-label="Table"><table>
+<thead>
+<tr>
+<th scope="col">Value</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>product</code></td>
+<td>A product space.</td>
+</tr>
+<tr>
+<td><code>prototype</code></td>
+<td>A prototype of a product. This type applies only to product prototypes.</td>
+</tr>
+<tr>
+<td><code>entity</code></td>
+<td>An organisation or other entity.</td>
+</tr>
+<tr>
+<td><code>website</code></td>
+<td>A website.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other space types may define their own layouts.</p>
+<h3>One document for each type</h3>
+<p>Each space type has its own document, giving its layout, file names and file formats. This document holds only what all types share. The documents for the types above are not published yet.</p>
+<h3><code>status</code></h3>
+<p>Optional. Describes whether the space is in use.</p>
+<div style="overflow-x:auto" role="region" tabindex="0" aria-label="Table"><table>
+<thead>
+<tr>
+<th scope="col">Value</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>active</code></td>
+<td>The space is currently being worked on.</td>
+</tr>
+<tr>
+<td><code>dormant</code></td>
+<td>The space is not currently active, but is kept available to review, to take useful ideas from, or to revive.</td>
+</tr>
+<tr>
+<td><code>retired</code></td>
+<td>The space is no longer in use.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>active</code> and <code>dormant</code> apply to any type of space. Changing the status doesn't move, rename or delete the space, so dormant and retired spaces remain available for reference. Status is separate from a product's lifecycle stage.</p>
+<h2 id="type-specific-fields">Type-specific fields</h2>
+<h3>Products</h3>
+<p>An optional <code>stage</code> records the product's current lifecycle stage: <code>Ideation</code>, <code>Specification</code>, <code>Planning</code>, <code>Build</code>, <code>Distribution</code>, <code>Feedback</code> or <code>Retirement</code>. It is independent of <code>status</code>.</p>
+<h3>Entities</h3>
+<p>Entity-specific information, such as domains, follows the shared fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-yaml">---
+type: product
+status: active
+stage: Build
+---
+</code></pre>
+<h2 id="software-product-spaces">Software product spaces</h2>
+<p>This layout is for software product spaces. It doesn't necessarily apply to every product space.</p>
+<ul>
+<li>A software product space has these subfolders, and may have others: <code>Ideation</code>, <code>Specification</code>, <code>Planning</code>, <code>Build</code>, <code>Distribution</code>, <code>Feedback</code>, <code>Retirement</code> and <code>Marketing</code>.</li>
+<li><code>Build</code> is the default name for the folder containing the product's code. <code>Code</code> is an allowed alternative.</li>
+<li><code>Retirement</code> is the last lifecycle stage, when the software is retired.</li>
+<li><code>Marketing</code> is a sibling subspace, not a lifecycle stage.</li>
+</ul>
+<h2 id="file-and-folder-names">File and folder names</h2>
+<p>The names of files and folders follow <a href="../fileas/index.html">FileAs</a>.</p>
+</article>
+</main>
+<footer><span>Project Cosmos</span><a href="../../index.html">Home</a><a href="../index.html">All standards</a></footer>
+<script src="../../back.js"></script>
+<script src="../../toc.js"></script>
+</body>
+</html>
