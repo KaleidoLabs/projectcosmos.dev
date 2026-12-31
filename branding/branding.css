@@ -1,0 +1,30 @@
+/* The Branding page. Colours and shapes come from ../styles.css. */
+.where{display:flex;flex-wrap:wrap;align-items:center;column-gap:28px;margin-bottom:18px}
+.where>a{line-height:44px;font-weight:700}.where nav{column-gap:10px;line-height:44px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:28px}
+/* Project Cosmos, then the projects, then the standards two by two. */
+.wall{display:grid;grid-template-columns:max-content max-content;gap:18px 20px}
+.wall img{display:block;height:clamp(52px,6.6vw,88px);width:auto}
+.wall img:nth-child(-n+2){grid-column:1/-1}
+.group{margin-top:clamp(56px,7vw,96px);padding-top:28px;border-top:2px solid var(--line)}
+.group+.badge{margin-top:32px}
+.badge{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
+.badge+.badge{margin-top:clamp(48px,6vw,80px)}
+.badge h3{font-size:28px}.badge p{margin-top:12px}
+.pair{display:grid;border-radius:18px;overflow:hidden}
+.pair div{padding:28px;display:grid;place-items:center}
+.pair .on-light{background:#fff;border:2px solid #0d1440;border-bottom:0;border-radius:18px 18px 0 0}
+.pair .on-dark{background:#0a1033;border:2px solid #0d1440;border-top:0;border-radius:0 0 18px 18px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pair div{border-color:#5564b8}}
+:root[data-theme=dark] .pair div{border-color:#5564b8}
+.pair img{display:block;height:72px;width:auto;max-width:100%}
+.acts{display:flex;flex-wrap:wrap;gap:14px 20px;margin-top:22px}
+.copy{margin-top:22px}
+.copy pre{margin:8px 0 0;padding:18px 20px;background:var(--label);color:#0d1440;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:14px}
+.copy button{margin-top:10px;border:0;font:700 16px Figtree,system-ui,sans-serif;min-height:44px;cursor:pointer}
+.copy button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.rules{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.rules h3{font-size:21px}.rules p{margin-top:10px}
+.terms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.terms h2{font-size:clamp(25px,3vw,36px)}.terms p{margin-top:14px}
+@media(max-width:860px){.top,.badge,.rules,.terms{grid-template-columns:minmax(0,1fr)}}

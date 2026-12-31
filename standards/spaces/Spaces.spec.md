@@ -1,6 +1,8 @@
 # Spaces standard
 
-> Version 0.1, draft. An open standard from Project Cosmos, projectcosmos.dev.
+> Version 0.1, draft. A community standard from Project Cosmos, projectcosmos.dev.
+>
+> © 2026 [Kaleido Labs](https://projectcosmos.dev/kaleido-labs/). Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: Spaces by Project Cosmos, https://projectcosmos.dev/standards/spaces/.
 
 ## Purpose
 

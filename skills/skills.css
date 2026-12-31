@@ -1,0 +1,41 @@
+/* The Agent skills page. Colours and shapes come from ../styles.css. */
+.where{display:flex;flex-wrap:wrap;align-items:center;column-gap:28px;margin-bottom:18px}
+.where>a{line-height:44px;font-weight:700}.where nav{column-gap:10px;line-height:44px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:28px}
+.top .get.big{background:var(--sun);color:#0d1440;font-size:19px;padding:15px 30px}
+.top .get.big:hover{background:#ff9dab}
+.shot{margin:0;border-radius:18px;overflow:hidden;background:#fff;color:#0d1440}
+.shot blockquote{margin:0;padding:18px 24px;font-weight:700;font-size:19px;line-height:1.4;background:#ff9dab}
+.shot table{margin:0;table-layout:fixed}
+.shot th,.shot td,.shot td:first-child,.shot th:first-child{width:50%;padding:12px 12px 12px 24px;border-color:#0d1440}
+.shot tr:last-child td{border:0}
+.shot td:first-child{font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;color:#46508a}
+.skill{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,72px);align-items:start}
+.skill+.skill{margin-top:clamp(48px,6vw,80px)}
+.skill>svg{display:block;width:100%;height:300px;border-radius:18px;background:var(--sky)}
+.skill h2{font-size:32px}
+.skill .files{margin-top:10px}
+.skill .lead{margin-top:14px}
+.skill ul.does{margin:16px 0 0;padding-left:22px}.does li+li{margin-top:6px}
+.ask{margin-top:20px;font-weight:700}
+.soft{color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 20px;margin-top:24px}
+details{margin-top:18px}
+summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;color:var(--link);text-decoration:underline;text-underline-offset:3px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+details pre{margin:10px 0 0;padding:22px 24px;background:var(--label);color:#0d1440;border-radius:14px;max-height:560px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:14px}
+details pre:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.pink .steps{margin:24px 0 0;padding-left:24px;font-size:19px;max-width:62ch}.steps li+li{margin-top:12px}
+.agents{margin-top:12px}.agents td,.agents th{border-color:light-dark(#0d1440,#ff9dab)}
+.agents td:first-child{font-weight:700}.agents td:first-child,.agents th:first-child{width:auto}
+.agents code{white-space:nowrap}
+@media(max-width:860px){.top,.skill{grid-template-columns:minmax(0,1fr)}.skill>svg{height:200px}}
+@media(max-width:640px){
+.agents thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.agents table,.agents tbody,.agents tr,.agents td{display:block}
+.agents tr{padding-block:16px;border-bottom:1px solid}.agents td{border:0;padding:4px 0}
+.agents td[data-l]::before{content:attr(data-l) " ";color:inherit}
+.shot td,.shot th,.shot td:first-child,.shot th:first-child{padding-left:14px}
+.shot code{white-space:normal}
+}

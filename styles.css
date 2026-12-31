@@ -1,8 +1,10 @@
+/* The buttons, with their colours under the pointer. */
+@import url(assets/buttons.css);
 @font-face{font-family:Unbounded;src:url(fonts/unbounded-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#0a1033);--ink:light-dark(#0d1440,#eef1ff);--soft:light-dark(#46508a,#b4bde8);
---sky:light-dark(#85a8fa,#3a55a8);--pink:light-dark(#ff9dab,#6b2238);--line:light-dark(#0d1440,#5564b8);
+--sky:light-dark(#6390f9,#3a55a8);--pink:light-dark(#ff9dab,#6b2238);--line:light-dark(#0d1440,#5564b8);
 --link:light-dark(#1d3fd8,#a9b8ff);--sun:#ffd43b;--label:#fff3bf;--on-sky:light-dark(#0d1440,#fff);--brand:light-dark(#17297f,#fff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -27,11 +29,15 @@ header>a{font:700 17px/44px Unbounded,Figtree,sans-serif;text-decoration:none}
 nav{display:flex;flex-wrap:wrap;column-gap:22px}
 nav a{line-height:44px;text-decoration:none;font-weight:600}
 nav a:hover,header>a:hover{text-decoration:underline}
+/* The menu at the top. The page you are on, or the one it belongs to, is in a white pill. */
+header nav{column-gap:4px;margin-inline:-14px}
+header nav a{padding:0 14px;border-radius:99px}
+header nav a[aria-current]{background:light-dark(#fff,#0a1033)}
 
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:24px;padding-left:max(5vw,16px,calc((100vw - 1240px)/2));overflow:hidden}
-.hero div{padding-block:32px}
+/* 98px puts the title as high as on the other pages, where the way back is above it. */
+.hero div{align-self:start;padding-block:98px 32px}
 .hero p{font-size:20px;line-height:1.5;margin-top:20px;max-width:34ch}
-.hero .go{display:inline-block;margin-top:28px;background:var(--sun);color:#0d1440;font-weight:700;padding:11px 22px;border-radius:99px;text-decoration:none}
 .hero svg{display:block;width:100%;height:auto}
 .hero text{font:600 25px Unbounded,Figtree,sans-serif;fill:var(--on-sky)}
 
@@ -47,7 +53,6 @@ nav a:hover,header>a:hover{text-decoration:underline}
 .list p a{font-weight:700}
 .standards li{grid-template-columns:minmax(0,3fr) minmax(0,5fr) 9.5em 14em;align-items:center}
 .standards .state{justify-self:start}
-.read{display:block;background:var(--sky);color:var(--on-sky);font-weight:700;font-size:18px;line-height:1.3;text-align:center;padding:15px 12px;border-radius:99px;text-decoration:none}
 
 .folder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:14px;overflow:hidden;background:#fff;color:#0d1440}
 .folder ul{list-style:none;margin:0;padding:22px 24px;font:15px/2 ui-monospace,Menlo,Consolas,monospace}
@@ -67,12 +72,8 @@ body:has(.hero) footer{background:light-dark(#fbf5ea,#141c4d);color:var(--ink)}
 .toc p{padding:6px 14px 4px;font-size:14px;font-weight:600;color:var(--soft)}
 .toc a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}
 .toc a[aria-current]{background:var(--sky);color:var(--on-sky)}
-.get{display:inline-block;background:var(--sky);color:var(--on-sky);font-weight:700;line-height:1.5;padding:9px 20px;border-radius:99px;text-decoration:none;white-space:nowrap}
-.get.big{margin-top:28px;font-size:22px;line-height:1.3;padding:18px 36px}
-/* Every button and side menu row turns rose red under the pointer, in light and dark mode. */
-.hero .go:hover,.read:hover,.get:hover,.toc a:hover,.toc a[aria-current]:hover{background:#ff9dab;color:#0d1440;text-decoration:none}
-/* On a rose red section, the button keeps its edge with a navy ring. */
-.pink .get:hover{box-shadow:0 0 0 3px #0d1440}
+/* Side menu rows turn the same colour under the pointer as the buttons do. */
+.toc a:hover,.toc a[aria-current]:hover{background:var(--hover);color:#0d1440;text-decoration:none}
 .toc a:focus-visible{outline-offset:-3px}
 .spec article h2{margin-top:56px;font-size:28px}
 .spec article h2:first-child{margin-top:0}
@@ -88,9 +89,9 @@ table{width:100%;border-collapse:collapse;margin-top:20px}
 th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}
 th{border-bottom-width:2px}
 td:first-child,th:first-child{width:9.5em}
-/* Inside pages: Project Cosmos leads, then the page's own name in dark red, straight on the blue. */
-body:not(:has(.hero)) header>a{font-size:clamp(27px,3vw,36px);color:var(--brand)}
-.title h1{font-size:clamp(25px,2.6vw,31px);letter-spacing:.02em;color:light-dark(#6b2238,#ff9dab)}
+/* Every page has Project Cosmos in dark blue at the top, and its own name in white, in one size. */
+.sky header>a{font-size:clamp(27px,3vw,36px);color:var(--brand)}
+.title h1,.hero h1{color:#fff}
 .title h1 code{background:none;color:inherit;padding:0;font-size:inherit}
 .title p{margin-top:16px;font-size:20px;max-width:46ch}
 

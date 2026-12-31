@@ -4,31 +4,23 @@
 <meta charset="utf-8">
 <title>Project Cosmos</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Project Cosmos is an open-source initiative. It brings together open-source projects and open standards for file formats and protocols.">
+<meta name="description" content="Project Cosmos is an open-source initiative. It brings together open-source projects and community standards for file formats and protocols.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="sky">
 <header>
   <a href="index.html">Project Cosmos</a>
-  <nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#standards">Standards</a></nav>
+  <nav aria-label="Main"><a href="about/index.html">About</a><a href="projects/index.html">Projects</a><a href="standards/index.html">Standards</a><a href="registry/index.html">Semantic types</a><a href="skills/index.html">Skills</a><a href="branding/index.html">Branding</a></nav>
 </header>
 <main>
 <section class="hero">
   <div>
     <h1>Project Cosmos</h1>
-    <p>Open-source projects, and open standards for the files and protocols that applications share.</p>
+    <p>Open-source projects and community standards for the files and folders that applications and agentic systems share.</p>
     <a class="go" href="#standards">See the standards</a>
   </div>
   <svg viewBox="0 0 800 640" role="img" aria-label="A yellow sun with five worlds in orbit around it, labelled FileAs, MarkAs, Spaces, Pods and Pads.">
-    <defs>
-      <clipPath id="s"><circle cx="560" cy="350" r="150"/></clipPath>
-      <clipPath id="a"><circle cx="214" cy="236" r="52"/></clipPath>
-      <clipPath id="b"><circle cx="330" cy="506" r="66"/></clipPath>
-      <clipPath id="c"><circle cx="452" cy="118" r="34"/></clipPath>
-      <clipPath id="d"><circle cx="690" cy="112" r="26"/></clipPath>
-      <clipPath id="e"><circle cx="198" cy="404" r="42"/></clipPath>
-    </defs>
     <circle cx="440" cy="342" r="440" fill="#fff" opacity=".05"/>
     <circle cx="440" cy="342" r="312" fill="#fff" opacity=".06"/>
     <circle cx="440" cy="342" r="184" fill="#fff" opacity=".08"/>
@@ -38,18 +30,15 @@
     <g fill="#fff">
       <circle cx="80" cy="96" r="4"/><circle cx="64" cy="380" r="3"/><circle cx="262" cy="590" r="5"/><circle cx="450" cy="40" r="3"/><circle cx="640" cy="92" r="4"/><circle cx="336" cy="206" r="3"/><circle cx="752" cy="250" r="4"/><circle cx="300" cy="470" r="3"/><circle cx="30" cy="250" r="3"/><circle cx="520" cy="590" r="3"/><circle cx="744" cy="584" r="4"/><circle cx="140" cy="230" r="3"/>
     </g>
-    <g transform="translate(440 342) scale(.8) translate(-560 -350)" clip-path="url(#s)"><rect x="400" y="190" width="320" height="320" fill="#ffd43b"/>
-      <path d="M400 420q80-34 160 0t160 0v100H400z" fill="#ffb52e"/><path d="M400 470q80-30 160 0t160 0v60H400z" fill="#ff9a3d"/>
-      <path d="M430 270q60-24 120 0t110-6" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".7"/></g>
-    <g transform="translate(448 250)" clip-path="url(#a)"><rect x="150" y="170" width="130" height="130" fill="#ff9238"/><circle cx="180" cy="210" r="66" fill="#e06a12"/>
-      <path d="M228 216h40M222 238h46M228 260h40" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
-    <g transform="translate(-215 -6)" clip-path="url(#b)"><rect x="260" y="436" width="140" height="140" fill="#ff9dab"/><circle cx="292" cy="540" r="76" fill="#ea5f78"/>
-      <circle cx="362" cy="484" r="13" fill="#fff"/><circle cx="340" cy="520" r="8" fill="#fff"/><circle cx="374" cy="522" r="6" fill="#fff"/></g>
-    <ellipse cx="330" cy="506" rx="104" ry="22" fill="none" stroke="#fff" stroke-width="7" transform="translate(-215 -6) rotate(-18 330 506)" stroke-dasharray="230 185" stroke-dashoffset="-2"/>
-    <g transform="translate(-190 156)" clip-path="url(#c)"><rect x="410" y="76" width="84" height="84" fill="#7fe0e6"/><circle cx="432" cy="106" r="44" fill="#3fb4c4"/></g>
-    <g transform="translate(-124 88)" clip-path="url(#d)"><rect x="660" y="80" width="60" height="60" fill="#6fe08a"/><circle cx="700" cy="124" r="30" fill="#1fa855"/></g>
-    <g transform="translate(120 -297)" clip-path="url(#e)"><rect x="150" y="356" width="96" height="96" fill="#cdb4ff"/><circle cx="172" cy="428" r="46" fill="#9b78ec"/>
-      <path d="M150 412l96-34M150 432l96-34" stroke="#fff" stroke-width="6"/></g>
+    <!-- Planets: made by build_planets.py. -->
+    <defs><clipPath id="sun-edge"><circle r="150"/></clipPath><clipPath id="markas-edge"><circle r="52"/></clipPath><clipPath id="spaces-edge"><circle r="66"/></clipPath><clipPath id="spaces-gap"><path clip-rule="evenodd" d="M-120-86h240v180h-240zM-69 0a69 69 0 1 0 138 0a69 69 0 1 0-138 0z"/></clipPath><clipPath id="pods-edge"><circle r="34"/></clipPath><clipPath id="pads-edge"><circle r="26"/></clipPath><clipPath id="fileas-edge"><circle r="42"/></clipPath></defs>
+    <g transform="translate(440 342) scale(.64)"><g clip-path="url(#sun-edge)"><circle r="154" fill="#ffd43b"/><path d="M-160 70q80-34 160 0t160 0v100h-320z" fill="#ffb52e"/><path d="M-160 120q80-30 160 0t160 0v60h-320z" fill="#ff9a3d"/><path d="M-130-80q60-24 120 0t110-6" fill="none" stroke="#fff2c4" stroke-width="10" stroke-linecap="round"/><g transform="translate(-64 0) rotate(8) scale(1)"><path d="M0-52Q3-19 6-19Q9-17 20-28Q13-14 16-12Q17-8 49-16Q19-3 20 0Q19 3 32 11Q17 8 16 12Q13 14 31 42Q9 17 6 19Q3 19 0 34Q-3 19-6 19Q-9 17-31 42Q-13 14-16 12Q-17 8-32 11Q-19 3-20 0Q-19-3-49-16Q-17-8-16-12Q-13-14-20-28Q-9-17-6-19Q-3-19 0-52z" fill="#ff9a3d"/><path d="M0-34Q2-13 4-13Q6-11 13-18Q9-9 11-8Q12-6 33-11Q13-2 14 0Q13 2 21 7Q12 6 11 8Q9 9 20 28Q6 11 4 13Q2 13 0 22Q-2 13-4 13Q-6 11-20 28Q-9 9-11 8Q-12 6-21 7Q-13 2-14 0Q-13-2-33-11Q-12-6-11-8Q-9-9-13-18Q-6-11-4-13Q-2-13 0-34z" fill="#ffb52e"/><path d="M0-18Q1-8 2-8Q4-7 7-9Q5-5 6-5Q7-3 17-5Q7-1 8 0Q7 1 11 4Q7 3 6 5Q5 5 10 14Q4 7 2 8Q1 8 0 12Q-1 8-2 8Q-4 7-10 14Q-5 5-6 5Q-7 3-11 4Q-7 1-8 0Q-7-1-17-5Q-7-3-6-5Q-5-5-7-9Q-4-7-2-8Q-1-8 0-18z" fill="#fff2c4"/></g><g transform="translate(52 32) rotate(-14) scale(0.64)"><path d="M0-52Q3-19 6-19Q9-17 20-28Q13-14 16-12Q17-8 49-16Q19-3 20 0Q19 3 32 11Q17 8 16 12Q13 14 31 42Q9 17 6 19Q3 19 0 34Q-3 19-6 19Q-9 17-31 42Q-13 14-16 12Q-17 8-32 11Q-19 3-20 0Q-19-3-49-16Q-17-8-16-12Q-13-14-20-28Q-9-17-6-19Q-3-19 0-52z" fill="#ff9a3d"/><path d="M0-34Q2-13 4-13Q6-11 13-18Q9-9 11-8Q12-6 33-11Q13-2 14 0Q13 2 21 7Q12 6 11 8Q9 9 20 28Q6 11 4 13Q2 13 0 22Q-2 13-4 13Q-6 11-20 28Q-9 9-11 8Q-12 6-21 7Q-13 2-14 0Q-13-2-33-11Q-12-6-11-8Q-9-9-13-18Q-6-11-4-13Q-2-13 0-34z" fill="#ffb52e"/><path d="M0-18Q1-8 2-8Q4-7 7-9Q5-5 6-5Q7-3 17-5Q7-1 8 0Q7 1 11 4Q7 3 6 5Q5 5 10 14Q4 7 2 8Q1 8 0 12Q-1 8-2 8Q-4 7-10 14Q-5 5-6 5Q-7 3-11 4Q-7 1-8 0Q-7-1-17-5Q-7-3-6-5Q-5-5-7-9Q-4-7-2-8Q-1-8 0-18z" fill="#fff2c4"/></g><g transform="translate(90 -28) rotate(20) scale(0.42)"><path d="M0-52Q3-19 6-19Q9-17 20-28Q13-14 16-12Q17-8 49-16Q19-3 20 0Q19 3 32 11Q17 8 16 12Q13 14 31 42Q9 17 6 19Q3 19 0 34Q-3 19-6 19Q-9 17-31 42Q-13 14-16 12Q-17 8-32 11Q-19 3-20 0Q-19-3-49-16Q-17-8-16-12Q-13-14-20-28Q-9-17-6-19Q-3-19 0-52z" fill="#ff9a3d"/><path d="M0-34Q2-13 4-13Q6-11 13-18Q9-9 11-8Q12-6 33-11Q13-2 14 0Q13 2 21 7Q12 6 11 8Q9 9 20 28Q6 11 4 13Q2 13 0 22Q-2 13-4 13Q-6 11-20 28Q-9 9-11 8Q-12 6-21 7Q-13 2-14 0Q-13-2-33-11Q-12-6-11-8Q-9-9-13-18Q-6-11-4-13Q-2-13 0-34z" fill="#ffb52e"/><path d="M0-18Q1-8 2-8Q4-7 7-9Q5-5 6-5Q7-3 17-5Q7-1 8 0Q7 1 11 4Q7 3 6 5Q5 5 10 14Q4 7 2 8Q1 8 0 12Q-1 8-2 8Q-4 7-10 14Q-5 5-6 5Q-7 3-11 4Q-7 1-8 0Q-7-1-17-5Q-7-3-6-5Q-5-5-7-9Q-4-7-2-8Q-1-8 0-18z" fill="#fff2c4"/></g></g></g>
+    <g transform="translate(662 486)"><g clip-path="url(#markas-edge)"><circle r="56" fill="#ff9238"/><circle cx="44" cy="28" r="65" fill="#e06a12"/><path d="M25-13h29M8 7h46M14 27h40" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/></g></g>
+    <g transform="translate(115 500)"><g clip-path="url(#spaces-edge)"><circle r="70" fill="#ff9dab"/><circle cx="-59" cy="29" r="82" fill="#ea5f78"/><g fill="#ffffff"><circle cx="32" cy="-22" r="13"/><circle cx="-25" cy="-2" r="8"/><circle cx="42" cy="27" r="6"/></g></g><g fill="none" stroke="#ffffff" stroke-width="7"><g clip-path="url(#spaces-gap)"><path d="M104 0A104 22 0 0 0-104 0" transform="rotate(-18)"/></g><path d="M103-3.1A104 22 0 1 1-103-3.1" transform="rotate(-18)"/></g></g>
+    <g transform="translate(262 274)"><g clip-path="url(#pods-edge)"><circle r="38" fill="#7fe0e6"/><circle cx="-32" cy="-12" r="42" fill="#3fb4c4"/></g></g>
+    <g transform="translate(566 200)"><g clip-path="url(#pads-edge)"><circle r="30" fill="#6fe08a"/><circle cx="17" cy="-19" r="32" fill="#1fa855"/></g></g>
+    <g transform="translate(318 107)"><g clip-path="url(#fileas-edge)"><circle r="46" fill="#cdb4ff"/><circle cx="-19" cy="-37" r="52" fill="#9b78ec"/><path d="M-18.7-8.7C-15.5-5.6-11.5-4-7.5-4C-3.5-4 .1-5.6 2.6-8C5.1-10.6 6.3-13.8 6.3-17C6.3-20 5.1-22.8 3.2-24.8C1.3-26.6-1.1-27.5-3.4-27.5C-5.7-27.5-7.6-26.6-8.9-25.4C-10.2-24.1-10.8-22.5-10.8-21C-10.8-19.6-10.3-18.5-9.5-17.8" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></g></g>
+    <!-- End of planets. -->
     <text x="662" y="418" text-anchor="middle">MarkAs</text>
     <text x="318" y="49" text-anchor="middle">FileAs</text>
     <text x="115" y="610" text-anchor="middle">Spaces</text>
@@ -60,23 +49,26 @@
 </div>
 
 <section class="band two" id="about">
-  <h2>Software and agents should understand each other’s files</h2>
+  <h2>Software and agents should understand each other’s files and folders</h2>
   <div>
-    <p class="lead">Project Cosmos is an open-source initiative with two parts: software projects, and a growing list of open standards.</p>
-    <p>A file format locked inside one product is only useful in that product. When a format or protocol needs to work across applications, Project Cosmos publishes it as an open standard, so that other software can read the same files and work with the same information.</p>
+    <p class="lead">Project Cosmos is an open-source initiative with two parts: software projects, and a growing list of community standards.</p>
+    <p>It’s owned by <a href="kaleido-labs/index.html">Kaleido Labs</a>, in Melbourne, Australia.</p>
+    <p>A file format locked inside one product is only useful in that product. When a format or protocol needs to work across applications, Project Cosmos publishes it as a community standard, so that other software can read the same files and work with the same information.</p>
+    <a class="get big" href="about/index.html">About Project Cosmos</a>
   </div>
 </section>
 
 <section class="band pink" id="projects">
   <h2>Projects</h2>
-  <!-- To add a project, copy one <li>. -->
+  <!-- To add a project, copy one <li>, here and in projects/index.html. -->
   <ul class="list">
     <li><h3>MarkAs</h3><p>A set of conventions for syntax inside Markdown files. Its documentation and source will be linked from here.</p><span class="state">Coming soon</span></li>
   </ul>
+  <a class="get big" href="projects/index.html">See the projects</a>
 </section>
 
 <section class="band" id="standards">
-  <h2>Open standards</h2>
+  <h2>Community standards</h2>
   <p class="intro">Each standard is a separate document with its own page. More will be added as they are written.</p>
   <!-- To add a standard, copy one <li>, link its button and give the standard a folder under standards/. -->
   <ul class="list standards">
@@ -89,14 +81,20 @@
 
 <section class="band pink" id="download">
   <h2>Download the standards</h2>
-  <p style="margin-top:14px;font-size:20px">See every standard in one list, with its version, what it is for and a Markdown file to download.</p>
+  <p style="margin-top:14px;font-size:20px">See every standard in one list, with its version and what it is for, and download it as Markdown, HTML or PDF.</p>
   <a class="get big" href="standards/index.html">Get the standards</a>
 </section>
 
 <section class="band" id="registry">
   <h2>Semantic type registry</h2>
-  <p class="intro">A semantic type is the part of a file name that says what kind of information a file holds, like <code>.sop</code> for a procedure. Anyone can define one, and anyone can adopt one.</p>
-  <p style="font-size:20px;margin-top:18px"><a href="registry/index.html">Search the semantic types</a></p>
+  <p class="intro">A semantic type is the part of a file name that says what kind of information a file holds, like <code>sop</code> for a procedure. Anyone can define one, and anyone can adopt one.</p>
+  <a class="get big" href="registry/index.html">View the database</a>
+</section>
+
+<section class="band pink" id="skills">
+  <h2>Agent skills</h2>
+  <p style="margin-top:14px;font-size:20px;max-width:60ch">A skill teaches your coding agent to follow a standard. There is one for FileAs, one for Spaces and one for semantic types.</p>
+  <a class="get big" href="skills/index.html">Get the agent skills</a>
 </section>
 
 <section class="band sky two">
@@ -115,6 +113,6 @@ stage: Build
   </div>
 </section>
 </main>
-<footer><span>Project Cosmos</span><a href="standards/index.html">All standards</a></footer>
+<footer><span>Project Cosmos, by <a href="kaleido-labs/index.html">Kaleido Labs</a></span><a href="index.html">Home</a><a href="standards/index.html">All standards</a><a href="branding/index.html">Branding</a></footer>
 </body>
 </html>

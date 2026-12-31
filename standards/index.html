@@ -2,38 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Download the standards</title>
+<title>Standards</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Every open standard from Project Cosmos, with its version and a Markdown file to download.">
+<meta name="description" content="Every community standard from Project Cosmos, with its version, to download as Markdown, HTML or PDF.">
 <link rel="stylesheet" href="../styles.css">
 <style>
-.dl{overflow-x:auto}.dl table{margin-top:0;min-width:640px}.dl th:nth-child(1){width:9em}.dl th:nth-child(2){width:9em}.dl th:nth-child(4){width:12em}
+.dl table{margin-top:0}.dl th:nth-child(1){width:9em}.dl th:nth-child(2){width:9em}.dl th:nth-child(4){width:12em}
 .dl td{padding-block:20px}.dl td:first-child{font-weight:700}
+/* On a narrow screen each standard is a block of its own, so nothing scrolls sideways or cuts off the list of formats. */
+@media(max-width:760px){
+.dl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dl table,.dl tbody,.dl tr,.dl td{display:block}.dl tr{padding-block:22px;border-bottom:1px solid var(--line)}.dl tbody tr:first-child{border-top:2px solid var(--line)}
+.dl td,.dl td:first-child{width:auto;padding:0;border:0}.dl td:first-child{font-size:21px}.dl td:nth-child(2){color:var(--soft)}.dl td:nth-child(n+3){margin-top:10px}
+}
 </style>
 </head>
 <body>
 <div class="sky">
 <header>
   <a href="../index.html">Project Cosmos</a>
-  <nav aria-label="Main"><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#standards">Standards</a></nav>
+  <nav aria-label="Main"><a href="../about/index.html">About</a><a href="../projects/index.html">Projects</a><a href="../standards/index.html" aria-current="page">Standards</a><a href="../registry/index.html">Semantic types</a><a href="../skills/index.html">Skills</a><a href="../branding/index.html">Branding</a></nav>
 </header>
-<div class="band title" style="padding-top:36px"><div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:28px;margin-bottom:18px"><a id="back" href="../index.html" style="line-height:44px;font-weight:700"><span aria-hidden="true">← </span>Back</a><nav aria-label="Breadcrumb" style="column-gap:10px;line-height:44px"><a href="../index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Standards</span></nav></div><h1>Download the standards</h1><p>Each standard is a Markdown file that people and software can read.</p></div>
+<div class="band title" style="padding-top:36px"><div style="display:flex;flex-wrap:wrap;align-items:center;column-gap:28px;margin-bottom:18px"><a id="back" href="../index.html" style="line-height:44px;font-weight:700"><span aria-hidden="true">← </span>Back</a><nav aria-label="Breadcrumb" style="column-gap:10px;line-height:44px"><a href="../index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Standards</span></nav></div><h1>Standards</h1><p>Read each standard, or download it as Markdown, HTML or PDF.</p></div>
 </div>
 <main class="band">
-<div class="dl" role="region" aria-label="List of standards" tabindex="0">
+<div class="dl">
 <table>
 <thead><tr><th scope="col">Name</th><th scope="col">Version</th><th scope="col">What it is</th><th scope="col">Download</th></tr></thead>
 <tbody>
-<tr><td><a href="fileas/index.html">FileAs</a></td><td>0.1, draft</td><td>Conventions for naming files and folders, so that a name says what a file is before it is opened.</td><td><a class="get" href="fileas/FileAs.spec.md" download aria-label="Download FileAs">Download</a></td></tr>
-<tr><td><a href="spaces/index.html">Spaces</a></td><td>0.1, draft</td><td>Defines spaces and the metadata used to describe them, so that different applications can recognise and work with the same spaces.</td><td><a class="get" href="spaces/Spaces.spec.md" download aria-label="Download Spaces">Download</a></td></tr>
+<tr><td><a href="fileas/index.html">FileAs</a></td><td>0.1, draft</td><td>Conventions for naming files and folders, so that a name says what a file is before it is opened.</td><td><div class="choose"><button class="get" type="button" aria-expanded="false" aria-controls="fileas-formats" aria-label="Download FileAs">Download</button><div id="fileas-formats"><ul><li><a href="fileas/FileAs.spec.md" download aria-label="Download FileAs as Markdown">Markdown</a></li><li><a href="fileas/FileAs.spec.html" download aria-label="Download FileAs as HTML">HTML</a></li><li><a href="fileas/FileAs.spec.pdf" download aria-label="Download FileAs as PDF">PDF</a></li></ul></div></div></td></tr>
+<tr><td><a href="spaces/index.html">Spaces</a></td><td>0.1, draft</td><td>Defines spaces and the metadata used to describe them, so that different applications can recognise and work with the same spaces.</td><td><div class="choose"><button class="get" type="button" aria-expanded="false" aria-controls="spaces-formats" aria-label="Download Spaces">Download</button><div id="spaces-formats"><ul><li><a href="spaces/Spaces.spec.md" download aria-label="Download Spaces as Markdown">Markdown</a></li><li><a href="spaces/Spaces.spec.html" download aria-label="Download Spaces as HTML">HTML</a></li><li><a href="spaces/Spaces.spec.pdf" download aria-label="Download Spaces as PDF">PDF</a></li></ul></div></div></td></tr>
 <tr><td>Pods</td><td>Not yet</td><td>Files that contain data, for communication between applications and agents.</td><td>In preparation</td></tr>
 <tr><td>Pads</td><td>Not yet</td><td>Pods that also specify a way to view their data in a user interface.</td><td>In preparation</td></tr>
 </tbody>
 </table>
 </div>
-<p style="margin-top:28px">Looking for file types like <code>.sop</code>? <a href="../registry/index.html">Search the semantic type registry</a>.</p>
+<p style="margin-top:28px">Want your coding agent to follow a standard? <a href="../skills/index.html">Get the agent skills</a>.</p>
+<p style="margin-top:28px">Looking for file types like <code>sop</code>? <a href="../registry/index.html">Search the semantic type registry</a>.</p>
 </main>
-<footer><span>Project Cosmos</span><a href="../index.html">Home</a><a href="../index.html#standards">All standards</a></footer>
+<footer><span>Project Cosmos, by <a href="../kaleido-labs/index.html">Kaleido Labs</a></span><a href="../index.html">Home</a><a href="../standards/index.html">All standards</a><a href="../branding/index.html">Branding</a></footer>
 <script src="../back.js"></script>
+<script src="../choose.js"></script>
 </body>
 </html>
